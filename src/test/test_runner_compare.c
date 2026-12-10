@@ -508,11 +508,16 @@ void sync_values(SDL_IOStream* io) {
 
         // CPS3's partial cmd_init clear preserves these entries across the transition. Rebuild their local
         // command pointers, then synchronize the serialized parser state captured before the first round.
+        // Entries past the character's command count are inert, but may still hold the previous game's
+        // parser state, so they are synchronized too.
 
         const intptr_t* commands = ArcadeCommandData_Get(character);
 
-        for (int j = 48; j < pl_cmd_num[character][6]; j++) {
-            waza_compel_init(i, j, commands);
+        for (int j = 48; j < 56; j++) {
+            if (j < pl_cmd_num[character][6]) {
+                waza_compel_init(i, j, commands);
+            }
+
             sync_waza_work(&waza_work[i][j], &waza_work_cps3[i][j]);
         }
     }
