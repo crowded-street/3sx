@@ -139,6 +139,13 @@ void Setup_Difficult_V() {
 void Init_Task_Aload(struct _TASK* task_ptr) {
     switch (task_ptr->r_no[1]) {
     case 0:
+#if STATCHECK
+        // Saved settings (button layout, difficulty, system direction, ...) would make the comparison
+        // depend on the local machine, so statcheck always runs with the defaults.
+        task_ptr->r_no[1] = 2;
+        break;
+#endif
+
         task_ptr->r_no[1] = 1;
         SaveInit(SAVE_FILE_SETTINGS, SAVE_MODE_LOAD);
         /* fallthrough */
