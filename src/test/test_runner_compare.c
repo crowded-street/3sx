@@ -491,6 +491,10 @@ void sync_values(SDL_IOStream* io) {
     Random_ix16 = read_s16(io, RANDOM_IX_16_OFFSET);
     Random_ix32 = read_s16(io, RANDOM_IX_32_OFFSET);
 
+    // Single-player matches raise or lower Round_Level, and the value carries over into later games.
+    // A replay can reach a versus game after CPU matches that statcheck skips, so take it from CPS3.
+    Round_Level = read_s16(io, ROUND_LEVEL_OFFSET);
+
     // WORK_CP wcp_cps3[2];
     // read_wcp(io, wcp_cps3);
 
