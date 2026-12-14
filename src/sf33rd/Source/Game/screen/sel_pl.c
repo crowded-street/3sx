@@ -2118,6 +2118,12 @@ Stage Resolve_Akuma_Stage(Stage stage) {
 u8 Setup_Battle_Country() {
     s16 Rnd32;
 
+#if STATCHECK
+    // The stage can be picked at random (e.g. Q mirror) before statcheck synchronizes the RNG,
+    // so use the stage recorded on CPS3 instead.
+    return VS_Stage;
+#endif
+
     if (Mode_Type == MODE_VERSUS) {
         if (VS_Stage == VS_STAGE_RANDOM) {
             Rnd32 = random_32();
