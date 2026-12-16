@@ -458,6 +458,20 @@ static void sync_lvr(T_PL_LVR* dst, const T_PL_LVR* src) {
     dst->shot_up = src->shot_up;
     dst->shot_down = src->shot_down;
     dst->shot_ud = src->shot_ud;
+    dst->up_cnt = src->up_cnt;
+    dst->down_cnt = src->down_cnt;
+    dst->left_cnt = src->left_cnt;
+    dst->right_cnt = src->right_cnt;
+    dst->s1_cnt = src->s1_cnt;
+    dst->s2_cnt = src->s2_cnt;
+    dst->s3_cnt = src->s3_cnt;
+    dst->s4_cnt = src->s4_cnt;
+    dst->s5_cnt = src->s5_cnt;
+    dst->s6_cnt = src->s6_cnt;
+    dst->lu_cnt = src->lu_cnt;
+    dst->ld_cnt = src->ld_cnt;
+    dst->ru_cnt = src->ru_cnt;
+    dst->rd_cnt = src->rd_cnt;
 }
 
 static void sync_wcp(WORK_CP* dst, const WORK_CP* src) {
@@ -501,13 +515,13 @@ void sync_values(SDL_IOStream* io) {
     WAZA_WORK waza_work_cps3[2][56];
     read_waza_work(io, waza_work_cps3);
 
-    // T_PL_LVR t_pl_lvr_cps3[2];
-    // read_t_pl_lvr(io, t_pl_lvr_cps3);
+    T_PL_LVR t_pl_lvr_cps3[2];
+    read_t_pl_lvr(io, t_pl_lvr_cps3);
 
     for (int i = 0; i < 2; i++) {
         const Character character = CHAR_ARCADE_TO_3SX(read_u8(io, MY_CHAR_OFFSET + i));
 
-        // sync_lvr(&t_pl_lvr[i], &t_pl_lvr_cps3[i]);
+        sync_lvr(&t_pl_lvr[i], &t_pl_lvr_cps3[i]);
         // sync_wcp(&wcp[i], &wcp_cps3[i]);
 
         // CPS3's partial cmd_init clear preserves these entries across the transition. Rebuild their local
